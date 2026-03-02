@@ -7,7 +7,7 @@ async function start() {
   await initDb();
 
   const PORT = config.PORT;
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`\n🔑 Passkey Auth Server running on http://localhost:${PORT}`);
     console.log(`   RP ID:     ${config.RP_ID}`);
     console.log(`   RP Name:   ${config.RP_NAME}`);

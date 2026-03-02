@@ -1,0 +1,39 @@
+# fly.toml - Fly.io deployment configuration for Passkey Auth Server
+# Generated for: https://github.com/duykhoibui96/PasskeyAuthServer
+# Docs: https://fly.io/docs/reference/configuration/
+
+app = "passkey-auth-server"
+primary_region = "sin"        # Singapore (closest to Vietnam 🇻🇳) — see https://fly.io/docs/reference/regions/
+
+[build]
+  # Fly.io will use our Dockerfile automatically
+
+[env]
+  PORT = "3000"
+  NODE_ENV = "production"
+  # ⚠️  Do NOT put secrets here — use: fly secrets set KEY=VALUE
+  # Set these via CLI:
+  #   fly secrets set RP_ID=your-fly-app.fly.dev
+  #   fly secrets set RP_NAME="My Passkey App"
+  #   fly secrets set RP_ORIGIN=https://your-fly-app.fly.dev
+  #   fly secrets set APPLE_TEAM_ID=XXXXXXXXXX
+  #   fly secrets set APPLE_BUNDLE_ID=com.yourcompany.yourapp
+  #   fly secrets set JWT_SECRET=$(openssl rand -hex 64)
+  #   fly secrets set TURSO_URL=libsql://your-db.turso.io
+  #   fly secrets set TURSO_AUTH_TOKEN=your-turso-token
+
+[http_service]
+  internal_port = 3000
+  force_https = true        # Fly auto-provisions a TLS cert — HTTPS is required for passkeys!
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0  # Set to 1 for no cold starts (uses more free credit)
+
+  [http_service.concurrency]
+    type = "connections"
+    hard_limit = 100
+    soft_limit = 80
+
+[[vm]]
+  size = "shared-cpu-1x"  # Free tier machine size
+  memory = "256mb"
